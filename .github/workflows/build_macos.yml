@@ -3,6 +3,8 @@ name: 'Build: macOS'
 on:
   push:
     branches: [ main ]
+  schedule:
+    - cron: '23 */3 * * *'
   workflow_dispatch:
     inputs:
       build_mode:
@@ -46,7 +48,7 @@ env:
 
 jobs:
   macos_universal:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     steps:
     - name: Cancel Previous Runs
       uses: styfle/cancel-workflow-action@0.13.0
